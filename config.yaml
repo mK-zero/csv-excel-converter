@@ -1,0 +1,22 @@
+```yaml
+# Optional cleaning rules
+header:
+  snake_case: true
+  strip: true
+
+cleaning:
+  trim_whitespace: true
+  remove_duplicates: true
+  date_columns: []  # e.g., ["date", "order_date", "created_at"]
+  date_format: "%Y-%m-%d"
+
+export:
+  include_timestamp: false
+  timestamp_fmt: "%Y%m%d_%H%M%S"
+
+excel_format:
+  enable: true
+  freeze_top_row: true
+  bold_header: true
+  autofit_columns: true
+  header_fill: false
