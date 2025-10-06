@@ -9,7 +9,20 @@ def _snake_case(name: str) -> str:
     return name.lower()
 
 def normalize_headers(df: pd.DataFrame, snake_case: bool = True, strip: bool = True) -> pd.DataFrame:
-
+    cols = []
+    for c indf.columns:
+        new = c
+        if isinstance(new, str):
+            if strip:
+                new = new.strip()
+            elif snake_case:
+                new = _snake_case(new)
+            else:
+                break
+        cols.append(new)
+    df = df.copy()
+    df.columns = cols
+    return df
 
 def trim_whitespace(df: pd.DataFrame) -> pd.DataFrame:
     """Trim leading/trailing spaces from string columns"""
